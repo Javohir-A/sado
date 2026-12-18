@@ -241,12 +241,12 @@ impl Engine {
         tries.into_iter().find(|t| l.languages().iter().any(|x| x == t))
     }
 
-    /// The language of the speech in `audio` among the configured ones, and how sure the detector is.
-    pub fn detect(&self, audio: &[f32], uz: &'static str) -> Result<(Choice, f32), Error> {
-        let fallback = || self.auto_choice(self.cfg.default_lang, uz);
+    /// Which of `codes` is spoken in `audio`, and how sure the detector is
+    /// (None when the detector knows fewer than two of them, or hears nothing).
+    fn lid_pick(&self, audio: &[f32], codes: &[&'static str]) -> Result<Option<(&'static str, f32)>, Error> {
         let l = self.lid()?;
         let mut cands: Vec<(String, &'static str)> = Vec::new();
-        for c in &self.cfg.langs {
+        for c in codes {
             if let Some(k) = Self::lid_code(&l, c) {
                 if !cands.iter().any(|(x, _)| *x == k) {
                     cands.push((k, c));
@@ -254,7 +254,7 @@ impl Engine {
             }
         }
         if cands.len() < 2 {
-            return Ok((fallback()?, 1.0));
+            return Ok(None);
         }
         let speech = l.speech(audio).unwrap_or_default();
         let clip: &[f32] = if speech.len() >= SR { &speech } else { audio };
@@ -262,16 +262,17 @@ impl Engine {
         let probs = l.predict_parallel(clip, lid::Mode::Exact);
         let allowed: Vec<&str> = cands.iter().map(|(k, _)| k.as_str()).collect();
         let r = l.restrict(&probs, &allowed);
-        if let Some((code, p)) = l.top(&r, 1).into_iter().next() {
+        Ok(l.top(&r, 1).into_iter().next().and_then(|(code, p)| cands.iter().find(|(k, _)| k == code).map(|(_, c)| (*c, p))))
+    }
+
+    /// The language of the speech in `audio` among the configured ones, and how sure the detector is.
+    pub fn detect(&self, audio: &[f32], uz: &'static str) -> Result<(Choice, f32), Error> {
+        match self.lid_pick(audio, &self.cfg.langs)? {
             // unsure (a word or two of speech): the default language
-            if p >= 0.45 {
-                if let Some((_, c)) = cands.iter().find(|(k, _)| k == code) {
-                    return Ok((self.auto_choice(c, uz)?, p));
-                }
-            }
-            return Ok((fallback()?, p));
+            Some((c, p)) if p >= 0.45 => Ok((self.auto_choice(c, uz)?, p)),
+            Some((_, p)) => Ok((self.auto_choice(self.cfg.default_lang, uz)?, p)),
+            None => Ok((self.auto_choice(self.cfg.default_lang, uz)?, 1.0)),
         }
-        Ok((fallback()?, 0.0))
     }
 
     /// A whole recording (16 kHz mono) to text.
@@ -283,9 +284,16 @@ impl Engine {
         let duration = audio.len() as f32 / SR as f32;
         // 1 s of silence after the end: without it the last sentence may be taken as cut off
         audio.resize(audio.len() + SR, 0.0);
-        let choice = match &o.choice {
-            Some(c) => c.clone(),
-            None => self.detect(&audio, o.uz)?.0,
+        let (choice, detected) = match &o.choice {
+            Some(c) => (c.clone(), false),
+            None => (self.detect(&audio, o.uz)?.0, true),
+        };
+        // the language to report: with several allowed, the detector's word (the recognizer may decode
+        // English under the "ru" mark and still write English, so its own pick is no answer)
+        let language = if choice.codes.len() == 1 || detected {
+            choice.codes[0]
+        } else {
+            self.lid_pick(&audio, &choice.codes)?.map_or(choice.codes[0], |(c, _)| c)
         };
         let m = self.models(choice.pack)?;
         let mut tr = Transcription::new(&m, &audio, &choice.codes, o.beam.max(1));
@@ -297,7 +305,6 @@ impl Engine {
             }
             words.extend(piece);
         }
-        let language = models::canonical(tr.lang()).unwrap_or(choice.codes[0]);
         drop(tr);
         let text = text::join(&words, o.paragraphs);
         let segments = text::subtitle_cues(&words);

@@ -34,7 +34,7 @@ jobs:
       - run: go vet ./...
       - run: go test ./...
 
-  # the real thing: models from the manifest, a synthesized voice, the file API and a live stream through the Go SDK
+  # the real thing: models from the manifest, a real recording, the CLI, the file API and live streams through the Go SDK
   end-to-end:
     needs: [server, go]
     runs-on: ubuntu-latest
@@ -46,16 +46,17 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: sado-linux
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: |
           chmod +x sado
-          espeak-ng -v en-us -s 140 -w speech.wav "Hello, this is a test of speech recognition. It runs on our own server."
           export SADO_MODELS=$PWD/models SADO_API_KEYS=ci-key SADO_ADDR=127.0.0.1:7272
           ./sado pull uz ru en
-          ./sado speech.wav | tee out.txt
-          grep -qiE "speech|recognition|server" out.txt
-          ./sado serve & sleep 5
-          SADO_TEST_URL=http://127.0.0.1:7272 SADO_API_KEY=ci-key SADO_TEST_AUDIO=$PWD/speech.wav go test -run Live -v .
+          ./sado -q -f json testdata/jfk.wav | tee out.json
+          tr '[:upper:]' '[:lower:]' < out.json | grep -q "ask not what your country can do for you"
+          grep -q '"language":"en"' out.json
+          ./sado serve &
+          for i in $(seq 60); do curl -sf http://127.0.0.1:7272/healthz && break; sleep 1; done
+          SADO_TEST_URL=http://127.0.0.1:7272 SADO_API_KEY=ci-key SADO_TEST_AUDIO=$PWD/testdata/jfk.wav go test -run Live -v .
 
   docker:
     runs-on: ubuntu-latest
