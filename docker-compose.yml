@@ -1,0 +1,18 @@
+# docker compose up -d   (put SADO_API_KEYS in .env first: `docker run --rm ghcr.io/javohir-a/sado key` makes one)
+services:
+  sado:
+    image: ghcr.io/javohir-a/sado:latest
+    build: .
+    ports:
+      - "7272:7272"
+    environment:
+      SADO_LANGS: ${SADO_LANGS:-uz,ru,en}
+      SADO_API_KEYS: ${SADO_API_KEYS:?set SADO_API_KEYS in .env}
+      SADO_MAX_JOBS: ${SADO_MAX_JOBS:-}
+      SADO_THREADS: ${SADO_THREADS:-}
+    volumes:
+      - sado-models:/models
+    restart: unless-stopped
+
+volumes:
+  sado-models:

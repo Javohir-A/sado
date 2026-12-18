@@ -1,0 +1,729 @@
+{
+ "source": "https://github.com/dkaraush/tinyasr",
+ "commit": "fcb04d3b46fde69a6f73461a75567f94d613f0f9",
+ "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/fcb04d3b46fde69a6f73461a75567f94d613f0f9/models/",
+ "license": "GPL-3.0-or-later (tinyasr models); Silero VAD: MIT",
+ "aux": [
+  {
+   "file": "silero_vad.onnx",
+   "gz_size": 1936861,
+   "git_sha1": "a7c248644718ed29544de783889463a292995045"
+  },
+  {
+   "file": "tinylid.bin",
+   "gz_size": 3878012,
+   "git_sha1": "80dfd7679551ab9c2e8e4319e77810aeadea3dd8"
+  },
+  {
+   "file": "tinypar.tpar",
+   "gz_size": 714848,
+   "git_sha1": "32979b5bb15f2d83da7d5de3a78cd2c402d41011"
+  }
+ ],
+ "packs": [
+  {
+   "id": "am",
+   "file": "am.tzf",
+   "gz_size": 36730123,
+   "git_sha1": "16a7dd25be899759c681947841406842d7687f32",
+   "languages": [
+    {
+     "code": "am",
+     "name": "Amharic"
+    }
+   ]
+  },
+  {
+   "id": "ar",
+   "file": "ar.tzf",
+   "gz_size": 31288207,
+   "git_sha1": "e5b5af55e1ffcb6a8810ac80c3f84070c519e02d",
+   "languages": [
+    {
+     "code": "ar",
+     "name": "Arabic (Modern Standard)"
+    },
+    {
+     "code": "ar-EG",
+     "name": "Arabic (Egyptian)"
+    },
+    {
+     "code": "ar-Levantine",
+     "name": "Arabic (Levantine)"
+    },
+    {
+     "code": "ar-Gulf",
+     "name": "Arabic (Gulf)"
+    },
+    {
+     "code": "ar-IQ",
+     "name": "Arabic (Iraqi)"
+    },
+    {
+     "code": "ar-MA",
+     "name": "Arabic (Moroccan)"
+    },
+    {
+     "code": "ar-DZ",
+     "name": "Arabic (Algerian)"
+    },
+    {
+     "code": "ar-TN",
+     "name": "Arabic (Tunisian)"
+    },
+    {
+     "code": "ar-LY",
+     "name": "Arabic (Libyan)"
+    },
+    {
+     "code": "ar-SD",
+     "name": "Arabic (Sudanese)"
+    },
+    {
+     "code": "ar-YE",
+     "name": "Arabic (Yemeni)"
+    },
+    {
+     "code": "ar-MR",
+     "name": "Arabic (Mauritanian)"
+    }
+   ]
+  },
+  {
+   "id": "be",
+   "file": "be.tzf",
+   "gz_size": 36771925,
+   "git_sha1": "4511fad2161cfce94c09f848f9a7ce9930f0c2af",
+   "languages": [
+    {
+     "code": "be",
+     "name": "Belarusian"
+    }
+   ]
+  },
+  {
+   "id": "bg-sr-hr-bs-sl-mk",
+   "file": "bg-sr-hr-bs-sl-mk.tzf",
+   "gz_size": 36792926,
+   "git_sha1": "b9ac452fb4267758da0232cb4420d6fa2fa7e804",
+   "languages": [
+    {
+     "code": "bg",
+     "name": "Bulgarian"
+    },
+    {
+     "code": "sr",
+     "name": "Serbian (Cyrillic)"
+    },
+    {
+     "code": "sr_latn",
+     "name": "Serbian (Latin)"
+    },
+    {
+     "code": "hr",
+     "name": "Croatian"
+    },
+    {
+     "code": "bs",
+     "name": "Bosnian"
+    },
+    {
+     "code": "sl",
+     "name": "Slovenian"
+    },
+    {
+     "code": "mk",
+     "name": "Macedonian"
+    }
+   ]
+  },
+  {
+   "id": "bn",
+   "file": "bn.tzf",
+   "gz_size": 35834382,
+   "git_sha1": "ee34ebaeaf5d2688142e9a1fb9daab21744f19a0",
+   "languages": [
+    {
+     "code": "bn",
+     "name": "Bengali"
+    }
+   ]
+  },
+  {
+   "id": "el",
+   "file": "el.tzf",
+   "gz_size": 35845004,
+   "git_sha1": "5818dac493899ecc51719473660717419e3ff072",
+   "languages": [
+    {
+     "code": "el",
+     "name": "Greek"
+    }
+   ]
+  },
+  {
+   "id": "en-es-it-pt",
+   "file": "en-es-it-pt.tzf",
+   "gz_size": 32201841,
+   "git_sha1": "fa7fd4dd5521159511303a93b307cef17dfbd7b7",
+   "languages": [
+    {
+     "code": "en",
+     "name": "English"
+    },
+    {
+     "code": "es",
+     "name": "Spanish"
+    },
+    {
+     "code": "it",
+     "name": "Italian"
+    },
+    {
+     "code": "pt",
+     "name": "Portuguese"
+    }
+   ]
+  },
+  {
+   "id": "en-fa",
+   "file": "en-fa.tzf",
+   "gz_size": 30111631,
+   "git_sha1": "7e05ada18689b74815f301c02157c898bbd855a5",
+   "languages": [
+    {
+     "code": "en",
+     "name": "English"
+    },
+    {
+     "code": "fa",
+     "name": "Persian"
+    }
+   ]
+  },
+  {
+   "id": "en-km",
+   "file": "en-km.tzf",
+   "gz_size": 30127841,
+   "git_sha1": "d27d2c9df9ecf6fdb60a7a4f5a08e22a402c2264",
+   "languages": [
+    {
+     "code": "en",
+     "name": "English"
+    },
+    {
+     "code": "km",
+     "name": "Khmer"
+    }
+   ]
+  },
+  {
+   "id": "en-ru-uk",
+   "file": "en-ru-uk.tzf",
+   "gz_size": 33400935,
+   "git_sha1": "b3c9fc7d8f0270eaeae847dfb85d43e81450308f",
+   "languages": [
+    {
+     "code": "en",
+     "name": "English"
+    },
+    {
+     "code": "ru",
+     "name": "Russian"
+    },
+    {
+     "code": "uk",
+     "name": "Ukrainian"
+    }
+   ]
+  },
+  {
+   "id": "fa",
+   "file": "fa.tzf",
+   "gz_size": 35815700,
+   "git_sha1": "548616f1c77cf1bc24e23b851b1d4f83310f2871",
+   "languages": [
+    {
+     "code": "fa",
+     "name": "Persian"
+    }
+   ]
+  },
+  {
+   "id": "fr-de",
+   "file": "fr-de.tzf",
+   "gz_size": 32274593,
+   "git_sha1": "12ade73014b8d33d2b7b12fa23b8e8fd5e9180e0",
+   "languages": [
+    {
+     "code": "fr",
+     "name": "French"
+    },
+    {
+     "code": "de",
+     "name": "German"
+    }
+   ]
+  },
+  {
+   "id": "gu-bn-pa-si-or-as",
+   "file": "gu-bn-pa-si-or-as.tzf",
+   "gz_size": 38290793,
+   "git_sha1": "55dd275c1bdfaf5ed1d01f5681bac8d145a0c1f2",
+   "languages": [
+    {
+     "code": "gu",
+     "name": "Gujarati"
+    },
+    {
+     "code": "bn",
+     "name": "Bengali"
+    },
+    {
+     "code": "pa",
+     "name": "Punjabi"
+    },
+    {
+     "code": "si",
+     "name": "Sinhala"
+    },
+    {
+     "code": "or",
+     "name": "Odia"
+    },
+    {
+     "code": "as",
+     "name": "Assamese"
+    }
+   ]
+  },
+  {
+   "id": "he",
+   "file": "he.tzf",
+   "gz_size": 37799563,
+   "git_sha1": "31950e1a4d12af7f8964f91aefaf7d0b8449eb45",
+   "languages": [
+    {
+     "code": "he",
+     "name": "Hebrew"
+    }
+   ]
+  },
+  {
+   "id": "hi-mr-ur",
+   "file": "hi-mr-ur.tzf",
+   "gz_size": 31845599,
+   "git_sha1": "27176a4e7ca0cb5f1b4fe709a5c60c257c372aeb",
+   "languages": [
+    {
+     "code": "hi",
+     "name": "Hindi"
+    },
+    {
+     "code": "hi-Deva",
+     "name": "Hindi (Devanagari only)"
+    },
+    {
+     "code": "mr",
+     "name": "Marathi"
+    },
+    {
+     "code": "mr-Deva",
+     "name": "Marathi (Devanagari only)"
+    },
+    {
+     "code": "ur",
+     "name": "Urdu"
+    }
+   ]
+  },
+  {
+   "id": "hu-fi-et",
+   "file": "hu-fi-et.tzf",
+   "gz_size": 37774766,
+   "git_sha1": "06470ed242f8447ce4fbd9ff5474ab6a1bc18161",
+   "languages": [
+    {
+     "code": "hu",
+     "name": "Hungarian"
+    },
+    {
+     "code": "fi",
+     "name": "Finnish"
+    },
+    {
+     "code": "et",
+     "name": "Estonian"
+    }
+   ]
+  },
+  {
+   "id": "id-ms",
+   "file": "id-ms.tzf",
+   "gz_size": 31307751,
+   "git_sha1": "e62b09365ba24bfeb475a8704dd6c37104669bf6",
+   "languages": [
+    {
+     "code": "id",
+     "name": "Indonesian"
+    },
+    {
+     "code": "ms",
+     "name": "Malay"
+    }
+   ]
+  },
+  {
+   "id": "ja",
+   "file": "ja.tzf",
+   "gz_size": 38764152,
+   "git_sha1": "72c82e4d2acc91d8a00adabec8f50d2e7c1266e4",
+   "languages": [
+    {
+     "code": "ja",
+     "name": "Japanese (Kanji + Kana)"
+    },
+    {
+     "code": "ja-Hira",
+     "name": "Japanese (Hiragana)"
+    },
+    {
+     "code": "ja-Kana",
+     "name": "Japanese (Katakana)"
+    }
+   ]
+  },
+  {
+   "id": "ka-hy",
+   "file": "ka-hy.tzf",
+   "gz_size": 36813389,
+   "git_sha1": "912d07579523bce90740b97f6c34507873ecd3dd",
+   "languages": [
+    {
+     "code": "ka",
+     "name": "Georgian"
+    },
+    {
+     "code": "hy",
+     "name": "Armenian"
+    }
+   ]
+  },
+  {
+   "id": "kk-ky",
+   "file": "kk-ky.tzf",
+   "gz_size": 37766871,
+   "git_sha1": "2c7ee4f5d434a94861f4b47bc2fa406a59605ee1",
+   "languages": [
+    {
+     "code": "kk",
+     "name": "Kazakh"
+    },
+    {
+     "code": "ky",
+     "name": "Kyrgyz"
+    }
+   ]
+  },
+  {
+   "id": "ko",
+   "file": "ko.tzf",
+   "gz_size": 37771646,
+   "git_sha1": "f9bdfb76ffc02fc10a2ae16b1b759f62f5679b08",
+   "languages": [
+    {
+     "code": "ko",
+     "name": "Korean"
+    }
+   ]
+  },
+  {
+   "id": "ku",
+   "file": "ku.tzf",
+   "gz_size": 36787172,
+   "git_sha1": "de6b8d4792a4e1aaaba0ccf8cc228ff0fa72f65a",
+   "languages": [
+    {
+     "code": "ku-Kurmanji",
+     "name": "Kurdish (Kurmanji)"
+    },
+    {
+     "code": "ku-Sorani",
+     "name": "Kurdish (Sorani)"
+    }
+   ]
+  },
+  {
+   "id": "lt-lv",
+   "file": "lt-lv.tzf",
+   "gz_size": 36807639,
+   "git_sha1": "86b59bf69fd4cba0d93dbf651f8c6f20320f57d8",
+   "languages": [
+    {
+     "code": "lt",
+     "name": "Lithuanian"
+    },
+    {
+     "code": "lv",
+     "name": "Latvian"
+    }
+   ]
+  },
+  {
+   "id": "mn",
+   "file": "mn.tzf",
+   "gz_size": 36715471,
+   "git_sha1": "a41a44c3da359041fa0ba9e0a9220cd4bd11a799",
+   "languages": [
+    {
+     "code": "mn",
+     "name": "Mongolian"
+    }
+   ]
+  },
+  {
+   "id": "my",
+   "file": "my.tzf",
+   "gz_size": 35838550,
+   "git_sha1": "43675ed1906ef782fd3e6638925d9512b7a50d9a",
+   "languages": [
+    {
+     "code": "my",
+     "name": "Burmese"
+    }
+   ]
+  },
+  {
+   "id": "nl-sv-no-da-is-af",
+   "file": "nl-sv-no-da-is-af.tzf",
+   "gz_size": 38278216,
+   "git_sha1": "3899856af968762647f00c6d296a93497e87b93b",
+   "languages": [
+    {
+     "code": "nl",
+     "name": "Dutch"
+    },
+    {
+     "code": "sv",
+     "name": "Swedish"
+    },
+    {
+     "code": "no-Bokmål",
+     "name": "Norwegian (Bokmål)"
+    },
+    {
+     "code": "no-Nynorsk",
+     "name": "Norwegian (Nynorsk)"
+    },
+    {
+     "code": "da",
+     "name": "Danish"
+    },
+    {
+     "code": "is",
+     "name": "Icelandic"
+    },
+    {
+     "code": "af",
+     "name": "Afrikaans"
+    }
+   ]
+  },
+  {
+   "id": "pl-cs-sk",
+   "file": "pl-cs-sk.tzf",
+   "gz_size": 31813790,
+   "git_sha1": "793fdfaa21522e330f0e2d62b8bd8154be4d40df",
+   "languages": [
+    {
+     "code": "pl",
+     "name": "Polish"
+    },
+    {
+     "code": "cs",
+     "name": "Czech"
+    },
+    {
+     "code": "sk",
+     "name": "Slovak"
+    }
+   ]
+  },
+  {
+   "id": "ro-sq",
+   "file": "ro-sq.tzf",
+   "gz_size": 36809390,
+   "git_sha1": "46092b338d97dc2892daa5025f33ea5ce5cccf6c",
+   "languages": [
+    {
+     "code": "ro",
+     "name": "Romanian"
+    },
+    {
+     "code": "sq",
+     "name": "Albanian"
+    }
+   ]
+  },
+  {
+   "id": "ta-te-kn-ml",
+   "file": "ta-te-kn-ml.tzf",
+   "gz_size": 38749394,
+   "git_sha1": "023013fca051f4992c716fc187a42eb3ffd15deb",
+   "languages": [
+    {
+     "code": "ta",
+     "name": "Tamil"
+    },
+    {
+     "code": "te",
+     "name": "Telugu"
+    },
+    {
+     "code": "kn",
+     "name": "Kannada"
+    },
+    {
+     "code": "ml",
+     "name": "Malayalam"
+    }
+   ]
+  },
+  {
+   "id": "tg",
+   "file": "tg.tzf",
+   "gz_size": 36742404,
+   "git_sha1": "4890e8659d226ac50c34392eb592f522c1387aa7",
+   "languages": [
+    {
+     "code": "tg",
+     "name": "Tajik"
+    }
+   ]
+  },
+  {
+   "id": "th-lo",
+   "file": "th-lo.tzf",
+   "gz_size": 36804890,
+   "git_sha1": "63c26a1290c918b402e7cb198f3a9e934bc73ff5",
+   "languages": [
+    {
+     "code": "th",
+     "name": "Thai"
+    },
+    {
+     "code": "lo",
+     "name": "Lao"
+    }
+   ]
+  },
+  {
+   "id": "tk",
+   "file": "tk.tzf",
+   "gz_size": 36778359,
+   "git_sha1": "4747052681da3087fc354083ac8924fad98e2e24",
+   "languages": [
+    {
+     "code": "tk",
+     "name": "Turkmen"
+    }
+   ]
+  },
+  {
+   "id": "tr-az",
+   "file": "tr-az.tzf",
+   "gz_size": 31313514,
+   "git_sha1": "1aaa2c366bd33dc6d269f126d5704a2b4aecc2c7",
+   "languages": [
+    {
+     "code": "tr",
+     "name": "Turkish"
+    },
+    {
+     "code": "az",
+     "name": "Azerbaijani"
+    }
+   ]
+  },
+  {
+   "id": "tt-ba",
+   "file": "tt-ba.tzf",
+   "gz_size": 37754690,
+   "git_sha1": "a1416247f9cfb009222f5ae4fe6ee2463b132fdb",
+   "languages": [
+    {
+     "code": "tt",
+     "name": "Tatar"
+    },
+    {
+     "code": "ba",
+     "name": "Bashkir"
+    }
+   ]
+  },
+  {
+   "id": "uz",
+   "file": "uz.tzf",
+   "gz_size": 34192850,
+   "git_sha1": "c401f86636f691edb358866ac1deafed68cc812f",
+   "languages": [
+    {
+     "code": "en",
+     "name": "English"
+    },
+    {
+     "code": "uz-Latn",
+     "name": "Uzbek (Latin)"
+    },
+    {
+     "code": "uz-Latin-Russian",
+     "name": "Uzbek + Russian (Uzbek in Latin, Russian in Cyrillic)"
+    },
+    {
+     "code": "uz-Cyrl",
+     "name": "Uzbek (Cyrillic)"
+    }
+   ]
+  },
+  {
+   "id": "vi",
+   "file": "vi.tzf",
+   "gz_size": 36794081,
+   "git_sha1": "eeb9ddeb0ea627bf6e808eb1381d3c5a2d6fd790",
+   "languages": [
+    {
+     "code": "vi",
+     "name": "Vietnamese"
+    }
+   ]
+  },
+  {
+   "id": "yue",
+   "file": "yue.tzf",
+   "gz_size": 39728127,
+   "git_sha1": "072482a3ba57013df0d1028769ff7af8dfa1e42d",
+   "languages": [
+    {
+     "code": "yue",
+     "name": "Cantonese"
+    }
+   ]
+  },
+  {
+   "id": "zh",
+   "file": "zh.tzf",
+   "gz_size": 37248441,
+   "git_sha1": "ba43ae0609a817720c61a403bf7f7dd3039740b4",
+   "languages": [
+    {
+     "code": "zh-Hans",
+     "name": "Chinese (Simplified)"
+    },
+    {
+     "code": "zh-Hant",
+     "name": "Chinese (Traditional)"
+    }
+   ]
+  }
+ ]
+}

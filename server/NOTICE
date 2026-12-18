@@ -1,0 +1,11 @@
+Sado server
+Copyright (C) 2026 Javohir Abdusamatov
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+version. See LICENSE.
+
+It is built on tinyasr (https://github.com/dkaraush/tinyasr), GPL-3.0-or-later. The speech models it downloads are
+tinyasr's (GPL-3.0-or-later), trained mainly on YODAS v3 (https://huggingface.co/datasets/espnet/yodas3, CC BY 3.0);
+the Uzbek model was trained in collaboration with kotib.ai. Voice activity detection: Silero VAD
+(https://github.com/snakers4/silero-vad), MIT. The Rust crates it uses are under permissive licenses (MIT, Apache-2.0, ISC, BSD and similar; see Cargo.lock).

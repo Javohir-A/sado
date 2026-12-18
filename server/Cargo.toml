@@ -1,0 +1,25 @@
+[package]
+name = "sado"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Sado: self-hosted speech-to-text server and CLI on top of tinyasr (Uzbek, Russian, English and 70+ more languages)"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/Javohir-A/sado"
+publish = false
+
+[dependencies]
+tinyasr = "=0.1.0"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio", "ws", "multipart"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time", "process", "io-util", "fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+ureq = { version = "2", default-features = false, features = ["tls"] }
+flate2 = "1"
+futures-util = { version = "0.3", default-features = false }
+sha1_smol = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

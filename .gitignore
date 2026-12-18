@@ -1,0 +1,5 @@
+server/target/
+/models/
+.env
+*.part
+.DS_Store

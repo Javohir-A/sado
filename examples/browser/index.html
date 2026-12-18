@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sado: live speech-to-text in the browser</title>
+<style>
+  :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+  body { max-width: 46rem; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.5; }
+  label { display: block; font-size: .85rem; margin-top: .75rem; }
+  input, select { font: inherit; padding: .35rem .5rem; width: 100%; box-sizing: border-box; }
+  button { font: inherit; margin-top: 1rem; padding: .55rem 1.1rem; cursor: pointer; }
+  #text { margin-top: 1.5rem; min-height: 6rem; white-space: pre-wrap; font-size: 1.15rem; }
+  #text .open { opacity: .55; }
+  #status { font-size: .85rem; opacity: .7; margin-top: .5rem; }
+</style>
+</head>
+<body>
+<h1>Sado live demo</h1>
+<p>Speak and watch the text appear. The microphone audio (webm/opus) goes over a WebSocket to your Sado server.</p>
+<label>Server <input id="server" value="ws://localhost:7272"></label>
+<label>API key (a browser shows it to its user: use a separate key, or put a proxy of your own in front)
+  <input id="key" type="password" autocomplete="off"></label>
+<label>Language
+  <select id="lang">
+    <option value="auto">auto</option><option value="uz">Uzbek (Latin)</option><option value="uz-mix">Uzbek + Russian</option>
+    <option value="uz-cyrl">Uzbek (Cyrillic)</option><option value="ru">Russian</option><option value="en">English</option>
+  </select></label>
+<button id="go">Start</button>
+<div id="status"></div>
+<div id="text"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+let ws, rec, stream, sentences = [], open = "";
+
+function draw() {
+  $("text").replaceChildren(document.createTextNode(sentences.join(" ") + (open ? " " : "")));
+  const o = document.createElement("span"); o.className = "open"; o.textContent = open; $("text").append(o);
+}
+
+async function start() {
+  sentences = []; open = ""; draw();
+  stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true } });
+  const q = new URLSearchParams({ encoding: "webm", lang: $("lang").value });
+  if ($("key").value) q.set("token", $("key").value);
+  ws = new WebSocket($("server").value.replace(/\/$/, "") + "/v1/stream?" + q);
+  ws.onmessage = (m) => {
+    const e = JSON.parse(m.data);
+    if (e.type === "ready") $("status").textContent = "listening…";
+    if (e.type === "language") $("status").textContent = "listening (" + e.name + ")…";
+    if (e.type === "partial") { open = e.text; draw(); }
+    if (e.type === "sentence") { sentences.push(e.text); open = ""; draw(); }
+    if (e.type === "final") { $("status").textContent = "done: " + e.duration + " s of audio"; }
+    if (e.type === "error") { $("status").textContent = "error: " + e.message; }
+  };
+  ws.onclose = (e) => { if (e.code !== 1000 && e.code !== 1005) $("status").textContent = "closed (" + e.code + ")"; stopMic(); };
+  ws.onopen = () => {
+    rec = new MediaRecorder(stream, { mimeType: "audio/webm;codecs=opus" });
+    rec.ondataavailable = (e) => { if (e.data.size && ws.readyState === 1) ws.send(e.data); };
+    rec.onstop = () => { if (ws.readyState === 1) ws.send(JSON.stringify({ type: "end" })); };
+    rec.start(100); // a chunk every 100 ms
+  };
+  $("go").textContent = "Stop";
+}
+
+function stopMic() {
+  if (rec && rec.state !== "inactive") rec.stop();
+  if (stream) stream.getTracks().forEach((t) => t.stop());
+  $("go").textContent = "Start";
+}
+
+$("go").onclick = () => (rec && rec.state === "recording") ? stopMic() : start().catch((e) => $("status").textContent = e.message);
+</script>
+</body>
+</html>
