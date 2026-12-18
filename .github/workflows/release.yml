@@ -3,6 +3,12 @@ name: release
 on:
   push:
     tags: ["v*"]
+  # binaries only, for a release that exists: gh workflow run release.yml -f tag=v0.1.0
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: release tag to build the binaries of
+        required: true
 
 permissions:
   contents: write
@@ -10,6 +16,7 @@ permissions:
 
 jobs:
   image:
+    if: github.event_name == 'push'
     strategy:
       matrix:
         include:
@@ -51,6 +58,7 @@ jobs:
 
   manifest:
     needs: image
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -86,11 +94,13 @@ jobs:
             name: sado-linux-x86_64
           - runner: ubuntu-24.04-arm
             name: sado-linux-arm64
-          - runner: macos-14
+          - runner: macos-15
             name: sado-macos-arm64
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo build --release --locked
         working-directory: server
@@ -99,4 +109,5 @@ jobs:
           tar -C dist -czf ${{ matrix.name }}.tar.gz sado LICENSE
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
           files: ${{ matrix.name }}.tar.gz
